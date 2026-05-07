@@ -1,0 +1,16 @@
+<?php
+
+/**
+ * @file
+ * Subsite Generator — provisions Drupal multisites from application profiles.
+ */
+
+/**
+ * Implements hook_help().
+ */
+function subsite_generator_help(string $route_name, \Drupal\Core\Routing\RouteMatchInterface $route_match): string {
+  if ($route_name === 'help.page.subsite_generator') {
+    return '<p>' . t('Provision new Drupal subsites from pre-defined application profiles. Each profile defines the database type, template folder, and optional seed database. The database cloning engine is pure PHP — no <code>mysql</code>/<code>mysqldump</code> CLI tools required.') . '</p>';
+  }
+  return '';
+}

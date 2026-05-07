@@ -1,0 +1,8 @@
+name: 'Subsite Generator'
+type: module
+description: 'Dynamically provisions Drupal multisites (DB + files + settings) from configurable profiles. Database cloning uses pure PHP — no CLI required.'
+package: 'Platforme'
+core_version_requirement: ^9 || ^10
+dependencies:
+  - drupal:system
+  - drupal:user

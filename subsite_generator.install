@@ -1,0 +1,32 @@
+<?php
+
+/**
+ * @file
+ * Install / update hooks for Subsite Generator.
+ */
+
+/**
+ * Implements hook_requirements().
+ */
+function subsite_generator_requirements(string $phase): array {
+  $requirements = [];
+
+  if ($phase === 'runtime') {
+    $config = \Drupal::config('subsite_generator.settings');
+    $host = trim((string) $config->get('mysql_host'));
+    $user = trim((string) $config->get('mysql_user'));
+
+    if ($host === '' || $user === '') {
+      $requirements['subsite_generator_db'] = [
+        'title'       => t('Subsite Generator — MySQL credentials'),
+        'value'       => t('Not configured'),
+        'description' => t('Set MySQL host and user at <a href=":url">Subsite Generator settings</a>.', [
+          ':url' => \Drupal\Core\Url::fromRoute('subsite_generator.settings')->toString(),
+        ]),
+        'severity'    => REQUIREMENT_WARNING,
+      ];
+    }
+  }
+
+  return $requirements;
+}

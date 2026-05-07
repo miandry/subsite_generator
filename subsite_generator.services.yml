@@ -1,0 +1,23 @@
+services:
+  subsite_generator.profile_repository:
+    class: Drupal\subsite_generator\ProfileRepository
+    arguments:
+      - '@config.factory'
+
+  subsite_generator.database_cloner:
+    class: Drupal\subsite_generator\DatabaseCloner
+    arguments:
+      - '@config.factory'
+      - '@logger.factory'
+      - '@string_translation'
+
+  subsite_generator.provisioner:
+    class: Drupal\subsite_generator\SubsiteProvisioner
+    arguments:
+      - '@config.factory'
+      - '@file_system'
+      - '@logger.factory'
+      - '@string_translation'
+      - '@subsite_generator.database_cloner'
+      - '@subsite_generator.profile_repository'
+      - '@module_handler'

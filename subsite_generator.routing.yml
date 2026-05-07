@@ -1,0 +1,116 @@
+subsite_generator.settings:
+  path: '/admin/config/system/subsite-generator'
+  defaults:
+    _form: '\Drupal\subsite_generator\Form\SettingsForm'
+    _title: 'Subsite Generator settings'
+  requirements:
+    _permission: 'administer subsite generator'
+
+# ── Profiles ──────────────────────────────────────────────────────────────────
+
+subsite_generator.profiles:
+  path: '/admin/config/system/subsite-generator/profiles'
+  defaults:
+    _controller: '\Drupal\subsite_generator\Controller\ProfileListController::listing'
+    _title: 'Profiles'
+  requirements:
+    _permission: 'administer subsite generator'
+
+subsite_generator.profile_add:
+  path: '/admin/config/system/subsite-generator/profiles/add'
+  defaults:
+    _form: '\Drupal\subsite_generator\Form\ProfileForm'
+    _title: 'Add profile'
+  requirements:
+    _permission: 'administer subsite generator'
+
+subsite_generator.profile_edit:
+  path: '/admin/config/system/subsite-generator/profiles/{profile_id}'
+  defaults:
+    _form: '\Drupal\subsite_generator\Form\ProfileForm'
+    _title: 'Edit profile'
+  requirements:
+    _permission: 'administer subsite generator'
+    profile_id: '[a-z0-9_]+'
+
+subsite_generator.profile_delete:
+  path: '/admin/config/system/subsite-generator/profiles/{profile_id}/delete'
+  defaults:
+    _form: '\Drupal\subsite_generator\Form\ProfileDeleteForm'
+    _title: 'Delete profile'
+  requirements:
+    _permission: 'administer subsite generator'
+    profile_id: '[a-z0-9_]+'
+
+# ── Subsites ───────────────────────────────────────────────────────────────────
+
+subsite_generator.subsites:
+  path: '/admin/config/system/subsite-generator/subsites'
+  defaults:
+    _controller: '\Drupal\subsite_generator\Controller\SubsiteListController::listing'
+    _title: 'Subsites'
+  requirements:
+    _permission: 'administer subsite generator'
+
+subsite_generator.subsite_add:
+  path: '/admin/config/system/subsite-generator/subsites/add'
+  defaults:
+    _form: '\Drupal\subsite_generator\Form\SubsiteCreateForm'
+    _title: 'Add subsite'
+  requirements:
+    _permission: 'administer subsite generator'
+
+# ── Database backups ───────────────────────────────────────────────────────────
+
+subsite_generator.database_backups:
+  path: '/admin/config/system/subsite-generator/database'
+  defaults:
+    _controller: '\Drupal\subsite_generator\Controller\DatabaseBackupController::listing'
+    _title: 'Database backups'
+  requirements:
+    _permission: 'administer subsite generator'
+
+subsite_generator.database_dump:
+  path: '/admin/config/system/subsite-generator/database/dump'
+  defaults:
+    _form: '\Drupal\subsite_generator\Form\DatabaseDumpForm'
+    _title: 'Dump database to file'
+  requirements:
+    _permission: 'administer subsite generator'
+
+subsite_generator.database_backup_delete:
+  path: '/admin/config/system/subsite-generator/database/{filename}/delete'
+  defaults:
+    _form: '\Drupal\subsite_generator\Form\DatabaseBackupDeleteForm'
+    _title: 'Delete backup file'
+  requirements:
+    _permission: 'administer subsite generator'
+    filename: '.+'
+
+# ── Site file backups ──────────────────────────────────────────────────────────
+
+subsite_generator.site_backups:
+  path: '/admin/config/system/subsite-generator/site-backups'
+  defaults:
+    _controller: '\Drupal\subsite_generator\Controller\SiteBackupController::listing'
+    _title: 'Site file backups'
+  requirements:
+    _permission: 'administer subsite generator'
+
+subsite_generator.site_backup_create:
+  path: '/admin/config/system/subsite-generator/site-backups/create'
+  defaults:
+    _form: '\Drupal\subsite_generator\Form\SiteBackupCreateForm'
+    _title: 'Create site backup'
+  requirements:
+    _permission: 'administer subsite generator'
+
+subsite_generator.site_backup_delete:
+  path: '/admin/config/system/subsite-generator/site-backups/{site_name}/{filename}/delete'
+  defaults:
+    _form: '\Drupal\subsite_generator\Form\SiteBackupDeleteForm'
+    _title: 'Delete site backup'
+  requirements:
+    _permission: 'administer subsite generator'
+    site_name: '[a-z0-9_]+'
+    filename: '.+'

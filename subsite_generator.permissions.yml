@@ -1,0 +1,4 @@
+administer subsite generator:
+  title: 'Administer Subsite Generator'
+  description: 'Create, edit, and delete subsite profiles; provision new subsites.'
+  restrict access: true

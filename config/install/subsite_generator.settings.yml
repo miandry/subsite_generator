@@ -1,0 +1,56 @@
+mysql_host: '127.0.0.1'
+mysql_port: '3306'
+mysql_user: 'root'
+mysql_password: ''
+drupal_root: ''
+default_template_path: 'modules/custom/subsite_generator/data/site'
+subsites: []
+profiles:
+  - id: accounting
+    label: 'Accounting'
+    description: 'Full accounting and invoicing application.'
+    db_driver: mysql
+    mysql_host: ''
+    mysql_user: ''
+    mysql_password: ''
+    mysql_clone_source: ''
+    mysql_db_pattern: '{site_name}'
+    sqlite_path_pattern: ''
+    template_path: ''
+    modules: []
+  - id: kiosk
+    label: 'Kiosk'
+    description: 'Point-of-sale kiosk application.'
+    db_driver: mysql
+    mysql_host: ''
+    mysql_user: ''
+    mysql_password: ''
+    mysql_clone_source: ''
+    mysql_db_pattern: '{site_name}'
+    sqlite_path_pattern: ''
+    template_path: ''
+    modules: []
+  - id: ecommerce
+    label: 'E-commerce'
+    description: 'Online store with product catalogue and checkout.'
+    db_driver: mysql
+    mysql_host: ''
+    mysql_user: ''
+    mysql_password: ''
+    mysql_clone_source: ''
+    mysql_db_pattern: '{site_name}'
+    sqlite_path_pattern: ''
+    template_path: ''
+    modules: []
+  - id: chat
+    label: 'Chat'
+    description: 'Real-time messaging application.'
+    db_driver: mysql
+    mysql_host: ''
+    mysql_user: ''
+    mysql_password: ''
+    mysql_clone_source: ''
+    mysql_db_pattern: '{site_name}'
+    sqlite_path_pattern: ''
+    template_path: ''
+    modules: []

@@ -1,0 +1,101 @@
+subsite_generator.settings:
+  type: config_object
+  label: 'Subsite Generator settings'
+  mapping:
+    # ── Global MySQL connection ───────────────────────────────────────────────
+    mysql_host:
+      type: string
+      label: 'MySQL host'
+    mysql_port:
+      type: string
+      label: 'MySQL port (default 3306)'
+    mysql_user:
+      type: string
+      label: 'MySQL username'
+    mysql_password:
+      type: string
+      label: 'MySQL password'
+
+    # ── File-system paths ─────────────────────────────────────────────────────
+    drupal_root:
+      type: string
+      label: 'Absolute path to Drupal root (leave blank to use DRUPAL_ROOT)'
+    default_template_path:
+      type: string
+      label: 'Relative path to default site template folder (relative to Drupal root)'
+
+    # ── Subsite registry (keyed by machine name) ──────────────────────────────
+    subsites:
+      type: sequence
+      label: 'Provisioned subsites'
+      sequence:
+        type: mapping
+        label: 'Subsite record'
+        mapping:
+          machine_name:
+            type: string
+            label: 'Machine name'
+          profile_id:
+            type: string
+            label: 'Profile used'
+          domain:
+            type: string
+            label: 'Domain URL'
+          database:
+            type: string
+            label: 'Database name'
+          created:
+            type: integer
+            label: 'Unix timestamp of creation'
+
+    # ── Profiles ──────────────────────────────────────────────────────────────
+    profiles:
+      type: sequence
+      label: 'Application profiles'
+      sequence:
+        type: mapping
+        label: 'Profile'
+        mapping:
+          id:
+            type: string
+            label: 'Machine name'
+          label:
+            type: string
+            label: 'Human-readable label'
+          description:
+            type: string
+            label: 'Description'
+          db_driver:
+            type: string
+            label: 'Database driver: mysql or sqlite'
+          # MySQL-specific
+          mysql_host:
+            type: string
+            label: 'Override MySQL host (blank = global)'
+          mysql_user:
+            type: string
+            label: 'Override MySQL user (blank = global)'
+          mysql_password:
+            type: string
+            label: 'Override MySQL password (blank = global)'
+          mysql_clone_source:
+            type: string
+            label: 'Template database to clone into each new subsite'
+          mysql_db_pattern:
+            type: string
+            label: 'Database name pattern, supports {site_name} token'
+          # SQLite-specific
+          sqlite_path_pattern:
+            type: string
+            label: 'SQLite file path pattern, supports {site_name} token'
+          # Folder template
+          template_path:
+            type: string
+            label: 'Relative path to site template folder (overrides global default)'
+          # Drush modules to enable after provisioning
+          modules:
+            type: sequence
+            label: 'Modules to enable after provisioning'
+            sequence:
+              type: string
+              label: 'Module name'

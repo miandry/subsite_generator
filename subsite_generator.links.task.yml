@@ -1,0 +1,55 @@
+# Settings page tabs
+subsite_generator.settings_tab:
+  title: 'Settings'
+  route_name: subsite_generator.settings
+  base_route: subsite_generator.settings
+  weight: 0
+
+subsite_generator.profiles_tab:
+  title: 'Profiles'
+  route_name: subsite_generator.profiles
+  base_route: subsite_generator.settings
+  weight: 10
+
+subsite_generator.subsites_tab:
+  title: 'Subsites'
+  route_name: subsite_generator.subsites
+  base_route: subsite_generator.settings
+  weight: 20
+
+subsite_generator.database_backups_tab:
+  title: 'Database backups'
+  route_name: subsite_generator.database_backups
+  base_route: subsite_generator.settings
+  weight: 30
+
+subsite_generator.database_dump_tab:
+  title: 'Dump to file'
+  route_name: subsite_generator.database_dump
+  base_route: subsite_generator.database_backups
+  weight: 0
+
+subsite_generator.site_backups_tab:
+  title: 'Site file backups'
+  route_name: subsite_generator.site_backups
+  base_route: subsite_generator.settings
+  weight: 40
+
+subsite_generator.site_backup_create_tab:
+  title: 'Create backup'
+  route_name: subsite_generator.site_backup_create
+  base_route: subsite_generator.site_backups
+  weight: 0
+
+# Profile edit/delete sub-tabs
+subsite_generator.profile_edit_tab:
+  title: 'Edit'
+  route_name: subsite_generator.profile_edit
+  base_route: subsite_generator.profile_edit
+  weight: 0
+
+subsite_generator.profile_delete_tab:
+  title: 'Delete'
+  route_name: subsite_generator.profile_delete
+  base_route: subsite_generator.profile_edit
+  weight: 10

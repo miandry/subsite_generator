@@ -1,0 +1,30 @@
+subsite_generator.settings:
+  title: 'Subsite Generator'
+  description: 'Provision Drupal multisites from application profiles.'
+  parent: system.admin_config_system
+  route_name: subsite_generator.settings
+  weight: 50
+
+subsite_generator.profiles:
+  title: 'Profiles'
+  parent: subsite_generator.settings
+  route_name: subsite_generator.profiles
+  weight: 10
+
+subsite_generator.subsites:
+  title: 'Subsites'
+  parent: subsite_generator.settings
+  route_name: subsite_generator.subsites
+  weight: 20
+
+subsite_generator.database_backups:
+  title: 'Database backups'
+  parent: subsite_generator.settings
+  route_name: subsite_generator.database_backups
+  weight: 30
+
+subsite_generator.site_backups:
+  title: 'Site file backups'
+  parent: subsite_generator.settings
+  route_name: subsite_generator.site_backups
+  weight: 40
